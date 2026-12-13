@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { Github, Linkedin, Boxes, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { XIcon } from "@/components/XIcon";
+import { Button } from "@/components/ui/button";
 import data from "@/data/portfolio.json";
 
 const navItems = [
     { name: "About", id: "about" },
+    { name: "Impact", id: "impact" },
     { name: "Experience", id: "experience" },
     { name: "Projects", id: "projects" },
     { name: "Research", id: "research" },
@@ -16,7 +19,7 @@ const navItems = [
 const socials = [
     { href: data.contact.github, icon: Github, label: "GitHub" },
     { href: data.contact.linkedin, icon: Linkedin, label: "LinkedIn" },
-    { href: data.contact.huggingface, icon: Boxes, label: "Hugging Face" },
+    { href: data.contact.x, icon: XIcon, label: "X (Twitter)" },
     { href: `mailto:${data.contact.email}`, icon: Mail, label: "Email" },
 ];
 
@@ -27,6 +30,8 @@ function useActiveSection() {
         const sections = navItems
             .map((item) => document.getElementById(item.id))
             .filter((el): el is HTMLElement => el !== null);
+
+        if (sections.length === 0) return;
 
         let raf = 0;
         const update = () => {
@@ -67,14 +72,15 @@ function useActiveSection() {
 export function Sidebar() {
     const { hero, about } = data;
     const active = useActiveSection();
+    const hasResume = Boolean(hero.resumeUrl);
 
     return (
-        <header className="pt-16 pb-6 lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-16 [@media(min-height:900px)]:lg:py-24">
+        <header className="pt-12 pb-6 sm:pt-16 lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-12 [@media(min-height:840px)]:lg:py-16 [@media(min-height:940px)]:lg:py-24">
             <div>
                 <img
                     src={about.image}
                     alt={`Portrait of ${hero.name}`}
-                    className="w-20 h-20 rounded-full object-cover ring-1 ring-primary/60 ring-offset-2 ring-offset-background mb-6 lg:mb-5 [@media(max-height:720px)]:lg:hidden"
+                    className="w-20 h-20 rounded-full object-cover ring-1 ring-primary/60 ring-offset-2 ring-offset-background mb-5 [@media(max-height:740px)]:lg:hidden"
                 />
                 <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
                     <a href="#">{hero.name}</a>
@@ -87,13 +93,59 @@ export function Sidebar() {
                     {hero.valueStatement}
                 </p>
 
-                <nav className="hidden lg:block mt-10 [@media(min-height:900px)]:mt-14" aria-label="Sections">
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-mono text-foreground">
+                    <span
+                        className="h-2 w-2 rounded-full bg-primary"
+                        aria-hidden="true"
+                    />
+                    <span>{hero.availability}</span>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                    {hasResume ? (
+                        <Button asChild className="min-h-[40px]">
+                            <a href={hero.resumeUrl} download>
+                                <Download className="w-4 h-4" />
+                                Download Resume
+                            </a>
+                        </Button>
+                    ) : (
+                        <Button
+                            type="button"
+                            disabled
+                            title="Resume PDF will be linked once uploaded"
+                            aria-label="Download Resume (resume file pending upload)"
+                            className="min-h-[40px]"
+                        >
+                            <Download className="w-4 h-4" />
+                            Download Resume
+                        </Button>
+                    )}
+
+                    <Button asChild variant="outline" className="min-h-[40px]">
+                        <a href="#contact">Contact Me</a>
+                    </Button>
+                </div>
+
+                <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-1 lg:hidden" aria-label="Sections">
+                    {navItems.map(({ name, id }) => (
+                        <a
+                            key={id}
+                            href={`#${id}`}
+                            className="py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground hover:text-primary transition-colors"
+                        >
+                            {name}
+                        </a>
+                    ))}
+                </nav>
+
+                <nav className="hidden lg:block mt-7 [@media(min-height:860px)]:mt-10 [@media(min-height:960px)]:mt-12" aria-label="Sections">
                     <ul className="w-max">
                         {navItems.map(({ name, id }) => {
                             const isActive = active === id;
                             return (
                                 <li key={id}>
-                                    <a href={`#${id}`} className="group flex items-center py-2">
+                                    <a href={`#${id}`} className="group flex items-center py-1.5">
                                         <span
                                             className={cn(
                                                 "mr-4 h-px transition-all duration-200 motion-reduce:transition-none",
@@ -120,22 +172,37 @@ export function Sidebar() {
                 </nav>
             </div>
 
-            <div className="mt-8 flex shrink-0 items-center gap-5">
-                {socials.map(({ href, icon: Icon, label }) => (
-                    <a
-                        key={label}
-                        href={href}
-                        target={href.startsWith("http") ? "_blank" : undefined}
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                        aria-label={label}
-                        title={label}
-                    >
-                        <Icon className="w-5 h-5" />
-                    </a>
-                ))}
-                <span className="h-5 w-px bg-border" aria-hidden="true" />
-                <ThemeToggle />
+            <div className="mt-7 flex shrink-0 items-center gap-2">
+                {socials.map(({ href, icon: Icon, label }) =>
+                    href ? (
+                        <a
+                            key={label}
+                            href={href}
+                            target={href.startsWith("http") ? "_blank" : undefined}
+                            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            aria-label={label}
+                            title={label}
+                        >
+                            <Icon className="w-5 h-5" />
+                        </a>
+                    ) : (
+                        <button
+                            key={label}
+                            type="button"
+                            disabled
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground/40 cursor-not-allowed"
+                            aria-label={`${label} (link pending)`}
+                            title={`${label} profile link pending`}
+                        >
+                            <Icon className="w-5 h-5" />
+                        </button>
+                    )
+                )}
+                <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
+                <div className="inline-flex h-10 w-10 items-center justify-center">
+                    <ThemeToggle />
+                </div>
             </div>
         </header>
     );
