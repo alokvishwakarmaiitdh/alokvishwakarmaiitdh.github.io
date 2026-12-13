@@ -5,10 +5,10 @@ export function About() {
     const { about } = data;
 
     return (
-        <section id="about" className="mb-20 md:mb-28 lg:scroll-mt-24" aria-label="About me">
+        <section id="about" className="mb-16 md:mb-24 lg:scroll-mt-24" aria-label="About me">
             <SectionHeading label="About" />
 
-            <div className="space-y-4 text-muted-foreground leading-[1.7]">
+            <div className="space-y-3.5 text-muted-foreground justified-prose">
                 {about.content.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                 ))}

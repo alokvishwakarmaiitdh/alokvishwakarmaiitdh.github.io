@@ -7,7 +7,7 @@ export function Impact() {
     const gridCols = impact.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 
     return (
-        <section id="impact" className="mb-20 md:mb-28 lg:scroll-mt-24" aria-label="Engineering Impact">
+        <section id="impact" className="mb-16 md:mb-24 lg:scroll-mt-24" aria-label="Engineering Impact">
             <SectionHeading label="Engineering Impact" />
 
             <div className={`grid grid-cols-1 ${gridCols} gap-3 sm:gap-4`}>

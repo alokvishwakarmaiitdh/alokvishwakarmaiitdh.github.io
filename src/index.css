@@ -84,3 +84,19 @@
   background-color: hsl(var(--primary) / 0.25);
   color: hsl(var(--foreground));
 }
+
+@layer utilities {
+  .justified-prose {
+    text-align: left;
+    line-height: 1.65;
+    max-width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .justified-prose {
+      text-align: justify;
+      text-align-last: left;
+      hyphens: auto;
+    }
+  }
+}

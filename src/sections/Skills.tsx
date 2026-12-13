@@ -5,7 +5,7 @@ export function Skills() {
     const { skills } = data;
 
     return (
-        <section id="skills" className="mb-20 md:mb-28 lg:scroll-mt-24" aria-label="Skills">
+        <section id="skills" className="mb-16 md:mb-24 lg:scroll-mt-24" aria-label="Skills">
             <SectionHeading label="Skills" />
 
             <div className="space-y-8">
