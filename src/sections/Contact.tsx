@@ -18,7 +18,7 @@ export function Contact() {
         <section id="contact" className="lg:scroll-mt-24" aria-label="Contact">
             <SectionHeading label="Contact" />
 
-            <div className="space-y-4 text-muted-foreground leading-[1.7] max-w-[56ch]">
+            <div className="space-y-3.5 text-muted-foreground justified-prose">
                 {contact.description.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                 ))}

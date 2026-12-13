@@ -27,7 +27,7 @@ function BulletList({ items, limit = 2 }: { items: string[]; limit?: number }) {
 
     return (
         <>
-            <ul className="list-disc list-outside ml-4 space-y-2.5 text-sm text-muted-foreground leading-[1.7] marker:text-border">
+            <ul className="list-disc list-outside ml-4 space-y-1.5 text-sm text-muted-foreground justified-prose marker:text-border">
                 {visible.map((bullet, idx) => (
                     <li key={idx}><Highlight text={bullet} /></li>
                 ))}
@@ -37,7 +37,7 @@ function BulletList({ items, limit = 2 }: { items: string[]; limit?: number }) {
                     type="button"
                     onClick={() => setExpanded(!expanded)}
                     aria-expanded={expanded}
-                    className="mt-2 font-mono text-xs text-primary hover:underline underline-offset-4"
+                    className="mt-1.5 font-mono text-xs text-primary hover:underline underline-offset-4"
                 >
                     {expanded ? "Show less" : `Show ${hidden} more`}
                 </button>
@@ -71,13 +71,13 @@ export function Experience() {
     const experience = data.experience as Job[];
 
     return (
-        <section id="experience" className="mb-20 md:mb-28 lg:scroll-mt-24" aria-label="Work experience">
+        <section id="experience" className="mb-16 md:mb-24 lg:scroll-mt-24" aria-label="Work experience">
             <SectionHeading label="Experience" />
 
-            <ol className="space-y-14">
+            <ol className="space-y-10">
                 {experience.map((job, index) => (
-                    <li key={index} className="grid gap-2 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                        <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground pt-1">
+                    <li key={index} className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_3fr] sm:gap-5">
+                        <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground pt-0.5">
                             {job.duration}
                         </p>
 
@@ -88,27 +88,27 @@ export function Experience() {
                             </h3>
 
                             {job.highlights && (
-                                <div className="mt-3">
+                                <div className="mt-2.5">
                                     <BulletList items={job.highlights} limit={3} />
                                 </div>
                             )}
 
                             {job.subProjects && (
-                                <div className="mt-5 space-y-6">
+                                <div className="mt-4 space-y-5">
                                     {job.subProjects.map((sub, idx) => (
                                         <div key={idx}>
                                             <h4 className="text-sm font-semibold text-primary">{sub.name}</h4>
-                                            {sub.details && <p className="mt-1 text-sm text-muted-foreground leading-[1.7]">{sub.details}</p>}
+                                            {sub.details && <p className="mt-1 text-sm text-muted-foreground justified-prose">{sub.details}</p>}
                                             {sub.bullets && (
-                                                <div className="mt-2">
+                                                <div className="mt-1.5">
                                                     <BulletList items={sub.bullets} />
                                                 </div>
                                             )}
                                             {sub.subSections && (
-                                                <div className="mt-3 space-y-4">
+                                                <div className="mt-2.5 space-y-3.5">
                                                     {sub.subSections.map((section, sIdx) => (
                                                         <div key={sIdx}>
-                                                            <p className="text-sm font-medium text-foreground mb-1.5">{section.name}</p>
+                                                            <p className="text-sm font-medium text-foreground mb-1">{section.name}</p>
                                                             {section.bullets && <BulletList items={section.bullets} />}
                                                         </div>
                                                     ))}
@@ -120,7 +120,7 @@ export function Experience() {
                             )}
 
                             {job.quote && (
-                                <p className="mt-5 border-l-2 border-border pl-4 italic text-sm text-muted-foreground">
+                                <p className="mt-4 border-l-2 border-border pl-4 italic text-sm text-muted-foreground justified-prose">
                                     "{job.quote}"
                                 </p>
                             )}

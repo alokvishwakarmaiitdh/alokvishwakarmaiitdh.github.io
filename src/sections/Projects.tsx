@@ -44,7 +44,7 @@ export function Projects() {
     const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
     return (
-        <section id="projects" className="mb-20 md:mb-28 lg:scroll-mt-24" aria-label="Selected projects">
+        <section id="projects" className="mb-16 md:mb-24 lg:scroll-mt-24" aria-label="Selected projects">
             <SectionHeading label="Projects" />
 
             <ul className="space-y-2 lg:-mx-4">
@@ -79,7 +79,7 @@ export function Projects() {
                                 </a>
                             )}
                         </div>
-                        <p className="mt-1.5 mb-3 text-sm text-muted-foreground leading-[1.7]">
+                        <p className="mt-1.5 mb-2.5 text-sm text-muted-foreground justified-prose">
                             {project.description}
                         </p>
                         {project.planned && project.planned.length > 0 && (
@@ -123,7 +123,7 @@ export function Projects() {
 
                                 <div>
                                     <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-2">Overview</h4>
-                                    <p className="text-sm leading-[1.7]">{selectedProject.fullDescription}</p>
+                                    <p className="text-sm justified-prose">{selectedProject.fullDescription}</p>
                                 </div>
 
                                 {selectedProject.implemented && selectedProject.implemented.length > 0 && (
