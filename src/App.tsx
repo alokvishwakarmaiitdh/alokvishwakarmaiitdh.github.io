@@ -1,5 +1,6 @@
 import { Sidebar } from "@/components/Sidebar";
 import { About } from "@/sections/About";
+import { Impact } from "@/sections/Impact";
 import { Experience } from "@/sections/Experience";
 import { Projects } from "@/sections/Projects";
 import { Research } from "@/sections/Research";
@@ -20,6 +21,7 @@ function App() {
           <Sidebar />
           <main id="content" className="pt-8 lg:w-[52%] lg:py-24">
             <About />
+            <Impact />
             <Experience />
             <Projects />
             <Research />

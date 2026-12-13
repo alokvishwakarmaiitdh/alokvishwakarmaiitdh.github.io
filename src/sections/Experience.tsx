@@ -11,7 +11,7 @@ function Highlight({ text }: { text: string }) {
         <>
             {text.split(METRIC_RE).map((part, i) =>
                 i % 2 === 1 ? (
-                    <span key={i} className="font-medium text-foreground">{part}</span>
+                    <span key={i} className="font-semibold text-foreground">{part}</span>
                 ) : (
                     part
                 )
@@ -27,7 +27,7 @@ function BulletList({ items, limit = 2 }: { items: string[]; limit?: number }) {
 
     return (
         <>
-            <ul className="list-disc list-outside ml-4 space-y-2 text-sm text-muted-foreground leading-relaxed marker:text-border text-justify hyphens-auto">
+            <ul className="list-disc list-outside ml-4 space-y-2.5 text-sm text-muted-foreground leading-[1.7] marker:text-border">
                 {visible.map((bullet, idx) => (
                     <li key={idx}><Highlight text={bullet} /></li>
                 ))}
@@ -76,7 +76,7 @@ export function Experience() {
 
             <ol className="space-y-14">
                 {experience.map((job, index) => (
-                    <li key={index} className="grid gap-2 sm:grid-cols-[8rem_1fr] sm:gap-6">
+                    <li key={index} className="grid gap-2 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
                         <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground pt-1">
                             {job.duration}
                         </p>
@@ -98,7 +98,7 @@ export function Experience() {
                                     {job.subProjects.map((sub, idx) => (
                                         <div key={idx}>
                                             <h4 className="text-sm font-semibold text-primary">{sub.name}</h4>
-                                            {sub.details && <p className="mt-1 text-sm text-muted-foreground text-justify hyphens-auto">{sub.details}</p>}
+                                            {sub.details && <p className="mt-1 text-sm text-muted-foreground leading-[1.7]">{sub.details}</p>}
                                             {sub.bullets && (
                                                 <div className="mt-2">
                                                     <BulletList items={sub.bullets} />

@@ -39,7 +39,7 @@
     --secondary: 36 7% 15%;
     --secondary-foreground: 42 25% 90%;
     --muted: 36 7% 15%;
-    --muted-foreground: 42 7% 62%;
+    --muted-foreground: 42 10% 70%;
     --accent: 36 7% 15%;
     --accent-foreground: 42 25% 90%;
     --destructive: 0 62% 40%;
@@ -59,11 +59,13 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased leading-[1.65];
     font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {

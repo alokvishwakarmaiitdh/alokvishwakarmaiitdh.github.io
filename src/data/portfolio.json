@@ -3,38 +3,56 @@
         "name": "Alok",
         "title": "AI Engineer",
         "subTitle": "Designing & Shipping Scalable AI Systems",
-        "valueStatement": "Building agentic LLM workflows, RAG pipelines, and real-time vision systems that drive business impact.",
-        "buttons": [
-            {
-                "label": "View Projects",
-                "action": "#projects",
-                "variant": "default"
-            },
-            {
-                "label": "GitHub",
-                "action": "https://github.com/Alokiitdh",
-                "variant": "outline"
-            },
-            {
-                "label": "Contact",
-                "action": "#contact",
-                "variant": "ghost"
-            }
-        ]
+        "valueStatement": "Building agentic LLM workflows, RAG pipelines, and scalable backend systems that drive business impact.",
+        "availability": "Open to Work",
+        "resumeUrl": "/ALOK_AI_Engineer.pdf"
     },
     "about": {
         "content": [
-            "I’m an AI Engineer and IIT Dharwad M.Tech graduate who enjoys building intelligent systems that actually ship.",
-            "From agentic LLM workflows and RAG pipelines to real-time computer vision and generative models, I focus on creating AI solutions that are fast, reliable, and production-ready.",
-            "I care deeply about clean system design, measurable performance improvements, and responsible AI that solves real problems."
+            "I'm an AI Engineer and IIT Dharwad M.Tech graduate who enjoys building intelligent systems that actually ship.",
+            "My experience spans agentic LLM workflows, multi-agent systems, RAG pipelines, computer vision, and scalable backend architectures.",
+            "I focus on building production-ready AI solutions with an emphasis on reliability, clean system design, cost optimization, and measurable performance improvements.",
+            "I'm currently open to new engineering opportunities, freelance projects, and technical collaborations."
+        ],
+        "facts": [
+            {
+                "label": "Role",
+                "value": "AI Engineer"
+            },
+            {
+                "label": "Education",
+                "value": "M.Tech, IIT Dharwad"
+            },
+            {
+                "label": "Focus",
+                "value": "Agentic AI, LLM Systems, Backend Engineering"
+            },
+            {
+                "label": "Availability",
+                "value": "Open to Work"
+            }
         ],
         "image": "/profile.jpg"
     },
+    "impact": [
+        {
+            "value": "13×",
+            "label": "Lower LLM inference cost"
+        },
+        {
+            "value": "98%",
+            "label": "Agent routing accuracy"
+        },
+        {
+            "value": "50+",
+            "label": "Automated GitHub operations"
+        }
+    ],
     "experience": [
         {
             "role": "AI Engineer",
             "company": "Tipstat Infotech Pvt. Ltd.",
-            "duration": "Nov 2025 – Present",
+            "duration": "November 2025 – June 2026",
             "subProjects": [
                 {
                     "name": "OZYN",
@@ -87,9 +105,9 @@
             ]
         },
         {
-            "role": "AI Engineer (Intern)",
+            "role": "AI Engineer Intern",
             "company": "Tipstat Infotech Pvt. Ltd.",
-            "duration": "May 2025 – Oct 2025",
+            "duration": "May 2025 – October 2025",
             "subProjects": [
                 {
                     "name": "Clovix — AI-Powered Sales Intelligence & Call Assignment System (US Client)",
@@ -157,20 +175,6 @@
             "architecture": "Frame capture -> Preprocessing -> Detection (YOLO) -> Tracking (SORT) -> Counting Logic -> Dashboard."
         },
         {
-            "id": "diffusion-model",
-            "title": "Diffusion Model",
-            "description": "Implementation of Denoising Diffusion Probabilistic Models (DDPM) from scratch.",
-            "stack": [
-                "PyTorch",
-                "UNet",
-                "Generative AI"
-            ],
-            "github": "https://github.com/Alokiitdh/Diffusion-Model",
-            "quote": "Generating images from pure noise.",
-            "fullDescription": "Faithful implementation of the DDPM paper. Includes a custom U-Net architecture with attention mechanisms and a scheduled noise addition/removal process.",
-            "architecture": "Forward process (adding Gaussian noise) and Reverse process (learning to denoise via U-Net)."
-        },
-        {
             "id": "dualwavenet",
             "title": "DualWaveNet",
             "description": "Multimodal Vision Transformer for audiovisual classification.",
@@ -183,11 +187,25 @@
             "quote": "Fusing sight and sound for better classification.",
             "fullDescription": "Research project exploring early vs late fusion techniques in Vision Transformers for classifying video content based on both visual and audio cues.",
             "architecture": "Two-stream transformer architecture merging attention maps from video frames and spectrograms."
+        },
+        {
+            "id": "diffusion-model",
+            "title": "Diffusion Model",
+            "description": "Implementation of Denoising Diffusion Probabilistic Models (DDPM) from scratch.",
+            "stack": [
+                "PyTorch",
+                "UNet",
+                "Generative AI"
+            ],
+            "github": "https://github.com/Alokiitdh/Diffusion-Model",
+            "quote": "Generating images from pure noise.",
+            "fullDescription": "Faithful implementation of the DDPM paper. Includes a custom U-Net architecture with attention mechanisms and a scheduled noise addition/removal process.",
+            "architecture": "Forward process (adding Gaussian noise) and Reverse process (learning to denoise via U-Net)."
         }
     ],
     "research": {
         "thesis": {
-            "title": "FORGET – Instance-Wise Data Unlearning for Pretrained Models",
+            "title": "FORGET — Instance-Wise Data Unlearning for Pretrained Models",
             "focus": [
                 "Responsible AI",
                 "Privacy",
@@ -205,6 +223,8 @@
             "Flask",
             "Streamlit",
             "REST APIs",
+            "SQLAlchemy",
+            "Alembic",
             "Async Processing"
         ],
         "AI, LLMs & Agentic Systems": [
@@ -212,7 +232,8 @@
             "LangGraph",
             "MCP",
             "Multi-Agent Systems",
-            "Hybrid/Agentic RAG",
+            "Hybrid RAG",
+            "Agentic RAG",
             "Prompt Engineering",
             "Fine-tuning",
             "Embeddings",
@@ -221,24 +242,31 @@
             "Hugging Face",
             "OpenAI API",
             "DeepSeek",
-            "LangSmith",
-            "LangFuse",
-            "RAGAS",
-            "Model Evaluation",
             "NLP"
         ],
-        "Databases, Retrieval & Messaging": [
+        "Databases, Caching & Retrieval": [
             "PostgreSQL",
             "Redis",
             "Qdrant",
             "FAISS",
-            "Vector/Semantic Search",
+            "Memcached",
+            "Vector Search",
+            "Semantic Search",
             "BM25",
-            "RRF",
+            "RRF"
+        ],
+        "Messaging & Event-Driven Architecture": [
+            "NATS JetStream",
             "Apache Kafka",
             "RabbitMQ",
             "Debezium",
             "Redis Pub/Sub"
+        ],
+        "AI Evaluation & Observability": [
+            "LangSmith",
+            "Langfuse",
+            "RAGAS",
+            "Model Evaluation"
         ],
         "Cloud, DevOps & Infrastructure": [
             "Docker",
@@ -246,15 +274,22 @@
             "AWS",
             "Hetzner",
             "Oracle Cloud",
+            "Linux",
             "Git",
-            "CI/CD (GitHub Actions)",
+            "GitHub Actions",
+            "CI/CD",
             "MLOps"
         ]
     },
     "contact": {
+        "description": [
+            "I'm always open to discussing new engineering opportunities, AI projects, freelance collaborations, and interesting technical challenges.",
+            "If you're building something exciting or looking for an AI Engineer, let's connect."
+        ],
         "email": "alok1314tp@gmail.com",
         "github": "https://github.com/Alokiitdh",
         "linkedin": "https://www.linkedin.com/in/alok-9a3b78384/",
+        "x": "https://x.com/alokdotai",
         "huggingface": "https://huggingface.co/alokvishwakarma"
     }
 }
